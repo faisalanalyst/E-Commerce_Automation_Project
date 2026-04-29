@@ -87,7 +87,7 @@ test.describe('Checkout Page Tests', () => {
     await expect(loggedInPage).toHaveURL(/cart.html/);
   });
 
-  // ✅ Positive: Complete your order
+  // ✅ Positive: Complete your order and check
   test('Complete order and verify success', async ({ loggedInPage }) => {
   const cartPage = new CartPage(loggedInPage);
   const checkoutPage = new CheckoutPage(loggedInPage);
