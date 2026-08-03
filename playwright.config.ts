@@ -7,7 +7,7 @@ export default defineConfig({
   fullyParallel: true,
 
   /* 👇 Workers control */
-  workers: process.env.CI ? 2 : undefined, 
+  workers: process.env.CI ? 2 : 4, 
   // CI → 2 workers
   // Local → auto (based on CPU)
 
@@ -20,7 +20,8 @@ export default defineConfig({
   /* 📊 Reporter */
   reporter: [
     ['html'],
-    ['list']
+    ['list'],
+    ['allure-playwright', { outputFolder: 'allure-results' }]
   ],
 
   /* 🌐 Global test settings */
